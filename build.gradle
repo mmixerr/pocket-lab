@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' version '9.1.1' }
+android {
+    namespace 'lab.pocket'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'lab.pocket'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    testOptions.unitTests.includeAndroidResources = true
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+            debuggable false
+        }
+    }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.15.1'
+}
